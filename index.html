@@ -1,38 +1,35 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>separuh kita - foto bareng</title>
-<meta name="description" content="4 pose, 1 lagu, 2 hati. Foto bareng dari tempat yang beda.">
-<meta name="theme-color" content="#f1e3dd">
+<title>our half, photos together</title>
+<meta name="description" content="4 poses, 1 song, 2 hearts. Take photos together from two different places.">
+<meta name="theme-color" content="#ebe4da">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-html { background: #f1e3dd; }
+html { background: #ebe4da; }
 body {
   font-family: "Sofia Sans", Arial, sans-serif;
-  color: #4a1424;
+  color: #1c1614;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-  background:
-    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(255, 246, 240, .85), transparent 70%),
-    radial-gradient(ellipse 50% 60% at 10% 90%, rgba(226, 190, 186, .45), transparent 70%),
-    #f1e3dd;
+  background: radial-gradient(ellipse 80% 70% at 60% 35%, #f1ebe2, #e6ddd1 70%, #ddd2c4);
 }
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: .35;
+  background-image: var(--grain);
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .35 0 0 0 0 .35 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .55;
 }
-:focus-visible { outline: 2px solid #c8243c; outline-offset: 3px; }
+:focus-visible { outline: 2px solid #ff8a2b; outline-offset: 3px; }
 
 .wrap {
   position: relative;
@@ -42,158 +39,151 @@ body::before {
   grid-template-columns: minmax(280px, 360px) 1fr;
   gap: 72px;
   padding: 64px 40px 96px;
+  overflow-x: clip;
 }
 .wrap > * { min-width: 0; }
-.wrap { overflow-x: clip; }
 .intro { padding-top: 52px; position: sticky; top: 0; align-self: start; }
 
-.brand { font-size: 16px; font-weight: 500; color: #8c5a62; margin-bottom: 26px; }
-.mark { width: 70px; height: 62px; display: block; margin-bottom: 10px; overflow: visible; }
-.mark path { stroke-dasharray: 220; stroke-dashoffset: 220; animation: sew 1.6s .2s ease-out forwards; }
+.brand { font-size: 16px; color: #4f4540; margin-bottom: 22px; }
+.stamp-mark { display: block; height: 30px; margin: 0 0 18px -2px; }
 h1 {
   font-family: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
   font-weight: 800;
-  font-size: 92px;
+  font-size: 90px;
   line-height: .86;
   letter-spacing: -.5px;
   text-transform: uppercase;
-  color: #4a1424;
   margin-bottom: 26px;
 }
-.desc { font-size: 18px; line-height: 1.55; color: #5e2d36; max-width: 330px; margin-bottom: 30px; }
+.desc { font-size: 18px; line-height: 1.55; color: #3b322e; max-width: 330px; margin-bottom: 30px; }
 
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  background: #4a1424; color: #fbf6ef;
-  border: 2px solid #4a1424; border-radius: 999px;
-  padding: 14px 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #1c1614; color: #f6f2ec;
+  border: 2px solid #1c1614; border-radius: 999px;
+  padding: 14px 32px;
   font: 800 23px/1 "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
-  letter-spacing: .4px;
+  letter-spacing: .5px;
   cursor: pointer; text-decoration: none;
   transition: transform .12s ease, background .15s ease, color .15s ease;
 }
-.btn:hover { background: #6a1d33; border-color: #6a1d33; }
+.btn:hover { background: #3a302c; border-color: #3a302c; }
 .btn:active { transform: scale(.97); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn-s { padding: 10px 20px; font-size: 19px; }
-.btn-line { background: transparent; color: #4a1424; }
-.btn-line:hover { background: #4a1424; color: #fbf6ef; }
-.btn svg { width: 18px; height: 18px; }
+.btn-line { background: transparent; color: #1c1614; }
+.btn-line:hover { background: #1c1614; color: #f6f2ec; }
 
 .panel { margin-bottom: 16px; }
 .panel-title { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
 .linkrow { display: flex; gap: 8px; margin-bottom: 10px; }
 .linkrow input, .field input[type="text"] {
   flex: 1; min-width: 0;
-  border: 1.5px solid #4a1424; border-radius: 999px;
+  border: 1.5px solid #1c1614; border-radius: 999px;
   padding: 10px 16px;
   font: 500 14px "Sofia Sans", Arial, sans-serif;
-  background: #fbf6ef; color: #4a1424;
+  background: #f6f2ec; color: #1c1614;
 }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
-.field { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #5e2d36; margin-bottom: 14px; }
+.field { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #3b322e; margin-bottom: 14px; }
 .field input[type="number"] {
-  width: 70px; border: 1.5px solid #4a1424; border-radius: 999px; padding: 7px 10px;
-  font: 600 15px "Sofia Sans", Arial, sans-serif; background: #fbf6ef; color: #4a1424; text-align: center;
+  width: 70px; border: 1.5px solid #1c1614; border-radius: 999px; padding: 7px 10px;
+  font: 600 15px "Sofia Sans", Arial, sans-serif; background: #f6f2ec; color: #1c1614; text-align: center;
 }
 .field-col { flex-direction: column; align-items: stretch; gap: 6px; }
-.field-col input[type="text"] { font: 600 22px "Caveat", cursive; padding: 6px 16px; }
-.status { font-size: 15px; line-height: 1.5; color: #5e2d36; min-height: 23px; max-width: 330px; }
-.status.err { color: #b1192f; font-weight: 600; }
+.field-col input[type="text"] { font: 400 28px/1 "Reenie Beanie", cursive; padding: 6px 16px 4px; }
+.status { font-size: 15px; line-height: 1.5; color: #3b322e; min-height: 23px; max-width: 330px; }
+.status.err { color: #b3261e; font-weight: 600; }
 
 .player {
   margin-top: 34px; max-width: 330px;
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 14px;
 }
-.vinyl {
-  width: 54px; height: 54px; border-radius: 50%;
-  background:
-    radial-gradient(circle, #f6efe6 0 2.5px, #c8243c 3px 11px, transparent 11.5px),
-    repeating-radial-gradient(circle, #2a1218 0 1.5px, #3b1a22 2px 3px);
-  box-shadow: 0 4px 10px rgba(74, 20, 36, .25), inset 0 0 0 1px rgba(255, 255, 255, .05);
+.play-btn {
+  min-width: 74px; padding: 8px 16px; border-radius: 999px;
+  border: 1.5px solid #1c1614; background: transparent; color: #1c1614;
+  font: 600 14px "Sofia Sans", Arial, sans-serif; cursor: pointer;
 }
-.vinyl.spin { animation: spin 2.4s linear infinite; }
-.track-name { font-weight: 700; font-size: 16px; line-height: 1.2; }
-.track-artist { font-size: 14px; color: #8c5a62; }
-.bar { grid-column: 1 / -1; height: 3px; background: rgba(74, 20, 36, .15); border-radius: 3px; overflow: hidden; }
-.bar span { display: block; height: 100%; width: 0; background: #c8243c; }
-.play {
-  width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #4a1424; background: transparent; color: #4a1424;
-  display: grid; place-items: center; cursor: pointer;
-}
-.play:hover { background: #4a1424; color: #fbf6ef; }
-.play svg { width: 16px; height: 16px; }
+.play-btn:hover { background: #1c1614; color: #f6f2ec; }
+.track-name { font-weight: 700; font-size: 16px; }
+.track-artist { color: #6b5f58; font-size: 15px; }
+.time { font-size: 13px; color: #6b5f58; font-variant-numeric: tabular-nums; }
+.bar { grid-column: 1 / -1; margin-top: 10px; height: 2px; background: rgba(28, 22, 20, .15); }
+.bar span { display: block; height: 100%; width: 0; background: #ff8a2b; }
 
 .stage { display: flex; justify-content: center; align-items: flex-start; padding-top: 6px; }
-.strip-wrap { position: relative; width: 450px; max-width: 100%; transform: rotate(-1.2deg); }
-.strip-shadow { position: relative; z-index: 1; filter: drop-shadow(0 18px 22px rgba(74, 20, 36, .18)) drop-shadow(0 2px 3px rgba(74, 20, 36, .12)); }
-.strip { background: #fbf6ef; padding: 26px 26px 18px; }
-.frames { position: relative; }
-.frame { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #2a1218; margin-bottom: 15px; }
-.frame:last-child { margin-bottom: 0; }
-.half { position: relative; aspect-ratio: 9 / 8; overflow: hidden; background: #2a1218; }
+.strip-wrap { position: relative; width: 450px; max-width: 100%; transform: rotate(-1deg); }
+.strip-shadow { filter: drop-shadow(0 16px 20px rgba(40, 28, 20, .2)) drop-shadow(0 2px 2px rgba(40, 28, 20, .14)); }
+.strip { position: relative; background: #f6f2ec; padding: 26px 26px 16px; }
+.strip::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--grain); mix-blend-mode: multiply; opacity: .5;
+}
+.frame { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #151110; margin-bottom: 15px; }
+.frame:last-of-type { margin-bottom: 0; }
+.half { position: relative; aspect-ratio: 9 / 8; overflow: hidden; background: #151110; }
+.half + .half { border-left: 1px solid #3a3331; }
 .half video, .half img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.half video { transform: scaleX(-1); filter: grayscale(1) sepia(.2) hue-rotate(-40deg) saturate(1.5); }
+.half video { transform: scaleX(-1); filter: grayscale(1) sepia(.12) contrast(1.12) brightness(1.03); }
+.half.live::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .38));
+}
+.half.live::after {
+  content: ""; position: absolute; inset: -20px; z-index: 1; pointer-events: none;
+  background-image: var(--grain-live); mix-blend-mode: overlay; opacity: .28;
+  animation: grain .5s steps(4) infinite;
+}
 .slot {
-  position: absolute; inset: 11px;
-  border: 1px dashed rgba(251, 241, 232, .32);
-  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px;
-  font: 600 22px/1 "Caveat", cursive; color: #e9d3cc;
+  position: absolute; inset: 12px;
+  border: 1px dashed rgba(246, 242, 236, .3);
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px;
+  font-size: 14px; font-weight: 500; color: #d9d2ca;
 }
 .half.has-media .slot { display: none; }
 .heart {
-  position: absolute; left: 50%; top: 50%; width: 64px; height: 64px;
-  transform: translate(-50%, -50%); z-index: 3; pointer-events: none; display: none; overflow: visible;
+  position: absolute; left: 50%; top: 50%; width: 58px; height: 58px;
+  transform: translate(-50%, -50%); z-index: 3; pointer-events: none; display: none;
 }
 .frame.active .heart { display: block; }
-.frame.active::after {
-  content: ""; position: absolute; inset: -5px; border: 1.5px solid #c8243c; pointer-events: none;
-}
+.frame.active::after { content: ""; position: absolute; inset: -5px; border: 1px solid rgba(28, 22, 20, .55); pointer-events: none; }
 .prompt {
-  position: absolute; left: 0; right: 0; top: 10px; z-index: 4; pointer-events: none;
-  text-align: center; font: 600 25px/1.05 "Caveat", cursive; color: #fbf1e8;
-  text-shadow: 0 2px 10px rgba(42, 18, 24, .85); padding: 0 14px; opacity: 0; transition: opacity .35s ease;
+  position: absolute; left: 0; right: 0; top: 12px; z-index: 4; pointer-events: none;
+  text-align: center; font: 600 16px/1.25 "Sofia Sans", Arial, sans-serif; color: #f6f2ec;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .8); padding: 0 16px; opacity: 0; transition: opacity .3s ease;
 }
 .prompt.show { opacity: 1; }
 .count {
   position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
   display: flex; align-items: center; justify-content: center;
-  font: 800 130px/1 "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; color: #fbf1e8;
-  text-shadow: 0 4px 26px rgba(42, 18, 24, .7);
+  font: 800 130px/1 "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; color: #f6f2ec;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .6);
 }
 .count.show { animation: pop .95s ease-out; }
-.flash { position: absolute; inset: 0; background: #fff4ee; opacity: 0; z-index: 5; pointer-events: none; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 5; pointer-events: none; }
 .flash.go { animation: flash .6s ease-out; }
 .caption {
-  font: 600 27px/1.1 "Caveat", cursive; color: #6a1d33; text-align: center;
-  padding: 4px 8px 2px; margin-top: 12px; min-height: 34px; word-break: break-word;
-}
-
-.thread {
-  position: absolute; z-index: 2; pointer-events: none;
-  left: calc(50% - 1px); top: -30px; bottom: -4px; width: 2px;
-  background: linear-gradient(#c8243c, #b31d33);
-  box-shadow: 0 1px 2px rgba(74, 20, 36, .35);
-  transform-origin: top; animation: draw 1.6s .3s cubic-bezier(.6, .05, .3, 1) both;
-}
-.thread::after {
-  content: ""; position: absolute; left: -3px; bottom: -4px; width: 8px; height: 8px; border-radius: 50%;
-  background: #b31d33;
+  font: 400 34px/1 "Reenie Beanie", cursive; color: #1f2a44;
+  text-align: center; margin-top: 12px; padding: 2px 8px; min-height: 36px;
+  transform: rotate(-1.5deg); word-break: break-word;
 }
 .tape {
-  position: absolute; z-index: 3; left: 50%; top: -20px; width: 130px; height: 40px;
-  transform: translateX(-50%) rotate(-3deg);
-  background: linear-gradient(180deg, rgba(232, 178, 186, .72), rgba(222, 160, 170, .66));
-  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 2%, 88% 3%, 92% 0, 96% 9%, 100% 4%, 100% 92%, 96% 100%, 92% 90%, 88% 98%, 12% 97%, 8% 100%, 4% 91%, 0 98%);
+  position: absolute; z-index: 3; left: 50%; top: -18px; width: 120px; height: 38px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(228, 216, 192, .82);
+  box-shadow: 0 1px 2px rgba(40, 28, 20, .12);
+  clip-path: polygon(0 6%, 3% 0, 6% 8%, 9% 1%, 91% 2%, 94% 0, 97% 7%, 100% 3%, 100% 94%, 97% 100%, 94% 92%, 91% 99%, 9% 98%, 6% 100%, 3% 93%, 0 99%);
 }
-.flower { position: absolute; z-index: 0; pointer-events: none; }
-.flower-a { width: 170px; left: -96px; bottom: 70px; transform: rotate(-24deg); }
-.flower-b { width: 120px; right: -64px; top: 90px; transform: rotate(32deg) scaleX(-1); }
+.tape::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); mix-blend-mode: multiply; opacity: .7; }
 
-@keyframes sew { to { stroke-dashoffset: 0; } }
-@keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-8px, 6px); }
+  50% { transform: translate(6px, -10px); }
+  75% { transform: translate(-4px, -4px); }
+  100% { transform: translate(0, 0); }
+}
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pop {
   0% { opacity: 0; transform: scale(1.5); }
   18% { opacity: 1; transform: scale(1); }
@@ -205,21 +195,18 @@ h1 {
 @media (max-width: 860px) {
   .wrap { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 30px 22px 90px; }
   .intro { position: static; padding-top: 0; }
-  .brand { margin-bottom: 16px; }
-  .mark { width: 54px; height: 48px; }
-  h1 { font-size: 72px; margin-bottom: 18px; }
+  .brand { margin-bottom: 14px; }
+  .stamp-mark { margin-bottom: 12px; }
+  h1 { font-size: 70px; margin-bottom: 18px; }
   .desc { font-size: 17px; margin-bottom: 22px; }
   .player { margin-top: 24px; }
   .strip-wrap { width: 100%; max-width: 420px; margin: 0 auto; }
-  .flower-a { width: 120px; left: -40px; bottom: 40px; }
-  .flower-b { width: 90px; right: -30px; }
   .strip { padding: 22px 20px 14px; }
   .count { font-size: 104px; }
-  .prompt { font-size: 21px; }
+  .prompt { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mark path, .thread { animation: none; stroke-dashoffset: 0; }
-  .vinyl.spin { animation: none; }
+  .half.live::after { animation: none; }
   .count.show { animation: fadein .2s both; }
 }
 </style>
@@ -228,55 +215,49 @@ h1 {
 <main class="wrap">
 
   <section class="intro">
-    <p class="brand">separuh kita</p>
-    <svg class="mark" viewBox="0 0 70 62" aria-hidden="true"><path d="M35 58C22 49 6 38 5 22 4 11 12 4 21 4c6 0 11 4 14 10 3-6 8-10 14-10 9 0 17 7 16 18-1 16-17 27-30 36" fill="none" stroke="#c8243c" stroke-width="3" stroke-linecap="round"/></svg>
-    <h1>4 pose<br>1 lagu<br>2 hati</h1>
-    <p class="desc" id="desc">Kamu ambil separuh tiap foto, dia ambil separuhnya lagi. Lagu yang sama, hitungan yang sama, dari mana pun kalian berada.</p>
+    <p class="brand">our half</p>
+    <canvas class="stamp-mark" id="stampMark" aria-label="Today's date"></canvas>
+    <h1>4 poses<br>1 song<br>2 hearts</h1>
+    <p class="desc" id="desc">You take one half of every frame, they take the other. Same song, same countdown, wherever you both are.</p>
 
     <div class="panel" id="pIdle">
-      <button class="btn" id="btnStart" type="button">Mulai <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.5 1.2 5.4 3.2 1.9-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></button>
+      <button class="btn" id="btnStart" type="button">Start</button>
     </div>
 
     <div class="panel" id="pInvite" hidden>
-      <p class="panel-title">Kirim link ini ke dia</p>
+      <p class="panel-title">Send this link to them</p>
       <div class="linkrow">
-        <input id="inviteLink" readonly aria-label="Link undangan">
-        <button class="btn btn-s" id="btnCopy" type="button">Salin link</button>
+        <input id="inviteLink" readonly aria-label="Invite link">
+        <button class="btn btn-s" id="btnCopy" type="button">Copy link</button>
       </div>
-      <a class="btn btn-s btn-line" id="btnWa" href="#" target="_blank" rel="noopener">Kirim via WhatsApp</a>
+      <a class="btn btn-s btn-line" id="btnWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
     </div>
 
     <div class="panel" id="pJoin" hidden>
-      <button class="btn" id="btnJoin" type="button">Gabung <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.5 1.2 5.4 3.2 1.9-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></button>
+      <button class="btn" id="btnJoin" type="button">Join</button>
     </div>
 
     <div class="panel" id="pReady" hidden>
-      <label class="field" id="startField">Lagu mulai dari detik ke- <input type="number" id="songStart" min="0" max="190" value="0"></label>
-      <button class="btn" id="btnShoot" type="button">Mulai foto</button>
+      <label class="field" id="startField">Song starts at second <input type="number" id="songStart" min="0" max="240" value="0"></label>
+      <button class="btn" id="btnShoot" type="button">Take photos</button>
     </div>
 
     <div class="panel" id="pDone" hidden>
-      <label class="field field-col">Tulis sesuatu di strip
+      <label class="field field-col">Write something on the strip
         <input type="text" id="captionInput" maxlength="36">
       </label>
       <div class="row">
-        <button class="btn" id="btnDownload" type="button">Simpan strip</button>
-        <button class="btn btn-line" id="btnAgain" type="button">Foto lagi</button>
+        <button class="btn" id="btnDownload" type="button">Save strip</button>
+        <button class="btn btn-line" id="btnAgain" type="button">Retake</button>
       </div>
     </div>
 
     <p class="status" id="status" role="status" aria-live="polite"></p>
 
     <div class="player">
-      <div class="vinyl" id="vinyl" aria-hidden="true"></div>
-      <div>
-        <p class="track-name">Flowers</p>
-        <p class="track-artist">Miley Cyrus</p>
-      </div>
-      <button class="play" id="btnPlay" type="button" aria-label="Putar lagu">
-        <svg id="icPlay" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
-        <svg id="icPause" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>
-      </button>
+      <button class="play-btn" id="btnPlay" type="button">Play</button>
+      <p><span class="track-name">Last Christmas</span> <span class="track-artist">Wham!</span></p>
+      <span class="time" id="time">0:00</span>
       <div class="bar"><span id="barFill"></span></div>
     </div>
     <audio id="song" src="song.mp3" preload="auto"></audio>
@@ -284,35 +265,12 @@ h1 {
 
   <section class="stage">
     <div class="strip-wrap">
-      <svg class="flower flower-a" viewBox="0 0 170 200" aria-hidden="true">
-        <g fill="none" stroke="#7d8a5c" stroke-width="2.2" stroke-linecap="round">
-          <path d="M84 198C80 150 88 110 70 64"/><path d="M82 140c16-10 30-30 34-52"/><path d="M80 112c-14-8-26-22-30-40"/>
-        </g>
-        <g fill="#8e9a6a" opacity=".85"><ellipse cx="96" cy="166" rx="15" ry="6" transform="rotate(-35 96 166)"/><ellipse cx="68" cy="150" rx="13" ry="5" transform="rotate(30 68 150)"/></g>
-        <g fill="#d98a98" opacity=".92">
-          <circle cx="70" cy="50" r="9"/><circle cx="58" cy="60" r="9"/><circle cx="62" cy="74" r="9"/><circle cx="78" cy="74" r="9"/><circle cx="82" cy="60" r="9"/>
-          <circle cx="117" cy="80" r="7"/><circle cx="108" cy="88" r="7"/><circle cx="111" cy="99" r="7"/><circle cx="124" cy="99" r="7"/><circle cx="127" cy="88" r="7"/>
-          <circle cx="50" cy="64" r="6"/><circle cx="43" cy="71" r="6"/><circle cx="46" cy="80" r="6"/><circle cx="56" cy="80" r="6"/><circle cx="58" cy="71" r="6"/>
-        </g>
-        <g fill="#f3cfd5"><circle cx="70" cy="63" r="5"/><circle cx="117" cy="91" r="4"/><circle cx="50" cy="73" r="3.5"/></g>
-        <g fill="#c98d3a"><circle cx="70" cy="63" r="2.4"/><circle cx="117" cy="91" r="2"/><circle cx="50" cy="73" r="1.8"/></g>
-      </svg>
-      <svg class="flower flower-b" viewBox="0 0 120 150" aria-hidden="true">
-        <g fill="none" stroke="#7d8a5c" stroke-width="2" stroke-linecap="round"><path d="M60 148C58 110 64 80 52 44"/><path d="M58 104c12-6 22-18 26-32"/></g>
-        <g fill="#e6a9b3" opacity=".9"><ellipse cx="52" cy="30" rx="7" ry="13"/><ellipse cx="40" cy="40" rx="13" ry="7"/><ellipse cx="64" cy="40" rx="13" ry="7"/><ellipse cx="46" cy="52" rx="7" ry="11" transform="rotate(25 46 52)"/><ellipse cx="58" cy="52" rx="7" ry="11" transform="rotate(-25 58 52)"/></g>
-        <circle cx="52" cy="42" r="4.5" fill="#c98d3a"/>
-        <g fill="#d98a98" opacity=".85"><circle cx="86" cy="66" r="5"/><circle cx="80" cy="72" r="5"/><circle cx="82" cy="80" r="5"/><circle cx="91" cy="80" r="5"/><circle cx="93" cy="72" r="5"/></g>
-      </svg>
-
       <div class="strip-shadow">
         <div class="strip" id="strip">
-          <div class="frames">
-          <div class="thread" aria-hidden="true"></div>
           <div class="frame"><div class="half" data-side="left"><div class="slot"></div></div><div class="half" data-side="right"><div class="slot"></div></div></div>
           <div class="frame"><div class="half" data-side="left"><div class="slot"></div></div><div class="half" data-side="right"><div class="slot"></div></div></div>
           <div class="frame"><div class="half" data-side="left"><div class="slot"></div></div><div class="half" data-side="right"><div class="slot"></div></div></div>
           <div class="frame"><div class="half" data-side="left"><div class="slot"></div></div><div class="half" data-side="right"><div class="slot"></div></div></div>
-          </div>
           <p class="caption" id="caption"></p>
         </div>
       </div>
@@ -328,13 +286,11 @@ h1 {
   const POSES = 4;
   const PHOTO_W = 540;
   const PHOTO_H = 480;
-  const DARK = [40, 12, 22];
-  const LIGHT = [251, 241, 232];
   const PROMPTS = [
-    "senyum paling manis",
-    "bikin setengah hati ke arah benang merah",
-    "monyongin bibir ke arah benang merah",
-    "bebas, gaya kalian berdua"
+    "your sweetest smile",
+    "make half a heart toward the middle",
+    "lean in for a kiss toward the middle",
+    "anything you like, just the two of you"
   ];
   const TEST = window.OH_TEST || {};
   const PEER_OPTS = TEST.peer || {};
@@ -365,8 +321,9 @@ h1 {
   let current = 0;
   let inviteLink = "";
 
-  const dateText = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }).toLowerCase();
-  const defaultCaption = "kita, " + dateText;
+  const today = new Date();
+  const stampText = "'" + String(today.getFullYear()).slice(2) + " " + String(today.getMonth() + 1).padStart(2, "0") + " " + String(today.getDate()).padStart(2, "0");
+  const defaultCaption = "you & me, " + today.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toLowerCase().replace(",", "");
   $("caption").textContent = defaultCaption;
   $("captionInput").value = defaultCaption;
 
@@ -384,6 +341,23 @@ h1 {
     return new Promise((r) => setTimeout(r, ms));
   }
 
+  function noiseURL(size, alpha) {
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d");
+    const img = ctx.createImageData(size, size);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = Math.random() * 255;
+      img.data[i] = v;
+      img.data[i + 1] = v;
+      img.data[i + 2] = v;
+      img.data[i + 3] = alpha;
+    }
+    ctx.putImageData(img, 0, 0);
+    return "url(" + c.toDataURL("image/png") + ")";
+  }
+
   function seeded(seed) {
     return function () {
       seed |= 0;
@@ -397,8 +371,7 @@ h1 {
   function tornEdges(el, seed) {
     const rnd = seeded(seed);
     const pts = [];
-    const amp = 6;
-    const j = () => (1 + rnd() * amp).toFixed(1);
+    const j = () => (1 + rnd() * 6).toFixed(1);
     for (let p = 0; p <= 100; p += 1.6) pts.push(p.toFixed(1) + "% " + j() + "px");
     for (let p = 0; p <= 100; p += 0.8) pts.push("calc(100% - " + j() + "px) " + p.toFixed(1) + "%");
     for (let p = 100; p >= 0; p -= 1.6) pts.push(p.toFixed(1) + "% calc(100% - " + j() + "px)");
@@ -406,6 +379,65 @@ h1 {
     const poly = "polygon(" + pts.join(",") + ")";
     el.style.clipPath = poly;
     el.style.webkitClipPath = poly;
+  }
+
+  const SEGMENTS = { "0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg" };
+
+  function stampWidth(text, h) {
+    const w = h * 0.52;
+    const t = h * 0.13;
+    const gap = h * 0.2;
+    let total = 0;
+    for (const ch of text) total += ch === " " ? w * 0.55 : ch === "'" ? t * 2.2 : w + gap;
+    return total - gap;
+  }
+
+  function drawStamp(ctx, text, right, bottom, h) {
+    const w = h * 0.52;
+    const t = h * 0.13;
+    const gap = h * 0.2;
+    let x = right - stampWidth(text, h);
+    const y = bottom - h;
+    ctx.save();
+    ctx.translate(0, 0);
+    ctx.transform(1, 0, -0.1, 1, y * 0.1 + h * 0.1, 0);
+    ctx.fillStyle = "#ff9a3c";
+    ctx.shadowColor = "rgba(255, 98, 20, .9)";
+    ctx.shadowBlur = h * 0.45;
+    const rect = (rx, ry, rw, rh) => ctx.fillRect(rx, ry, rw, rh);
+    for (let pass = 0; pass < 2; pass++) {
+      let cx = x;
+      for (const ch of text) {
+        if (ch === " ") { cx += w * 0.55; continue; }
+        if (ch === "'") { rect(cx, y, t, h * 0.3); cx += t * 2.2; continue; }
+        const segs = SEGMENTS[ch] || "";
+        const half = h / 2;
+        if (segs.includes("a")) rect(cx + t * 0.7, y, w - t * 1.4, t);
+        if (segs.includes("b")) rect(cx + w - t, y + t * 0.7, t, half - t * 1.1);
+        if (segs.includes("c")) rect(cx + w - t, y + half + t * 0.4, t, half - t * 1.1);
+        if (segs.includes("d")) rect(cx + t * 0.7, y + h - t, w - t * 1.4, t);
+        if (segs.includes("e")) rect(cx, y + half + t * 0.4, t, half - t * 1.1);
+        if (segs.includes("f")) rect(cx, y + t * 0.7, t, half - t * 1.1);
+        if (segs.includes("g")) rect(cx + t * 0.7, y + half - t / 2, w - t * 1.4, t);
+        cx += w + gap;
+      }
+      ctx.shadowBlur = h * 0.15;
+    }
+    ctx.restore();
+  }
+
+  function drawStampMark() {
+    const c = $("stampMark");
+    const dpr = window.devicePixelRatio || 1;
+    const tw = stampWidth(stampText, 20);
+    const cw = Math.ceil(tw + 16);
+    const ch = 30;
+    c.style.width = cw + "px";
+    c.width = cw * dpr;
+    c.height = ch * dpr;
+    const ctx = c.getContext("2d");
+    ctx.scale(dpr, dpr);
+    drawStamp(ctx, stampText, tw + 2, ch - 5, 20);
   }
 
   function showPanel(id) {
@@ -424,13 +456,13 @@ h1 {
 
   function setupFrames() {
     frames.forEach((f, i) => {
-      halfEl(i, mySide).querySelector(".slot").textContent = "kamu";
-      halfEl(i, theirSide).querySelector(".slot").textContent = "dia";
+      halfEl(i, mySide).querySelector(".slot").textContent = "your half";
+      halfEl(i, theirSide).querySelector(".slot").textContent = "their half";
       const heart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       heart.setAttribute("viewBox", "0 0 24 24");
       heart.setAttribute("class", "heart");
       heart.setAttribute("aria-hidden", "true");
-      heart.innerHTML = '<path d="M12 20.5s-7.2-4.4-9.2-8.9C1.4 8.4 3.4 5 6.7 5c2 0 3.3 1.1 5.3 3 2-1.9 3.3-3 5.3-3 3.3 0 5.3 3.4 3.9 6.6-2 4.5-9.2 8.9-9.2 8.9z" fill="none" stroke="#e0384f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2.2 1.9"/>';
+      heart.innerHTML = '<path d="M12 20.5s-7.2-4.4-9.2-8.9C1.4 8.4 3.4 5 6.7 5c2 0 3.3 1.1 5.3 3 2-1.9 3.3-3 5.3-3 3.3 0 5.3 3.4 3.9 6.6-2 4.5-9.2 8.9-9.2 8.9z" fill="none" stroke="#f6f2ec" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2.2 1.9"/>';
       const prompt = document.createElement("p");
       prompt.className = "prompt";
       const count = document.createElement("div");
@@ -454,6 +486,7 @@ h1 {
       ["left", "right"].forEach((side) => {
         const h = halfEl(i, side);
         h.classList.toggle("has-media", !!h.querySelector("video, img"));
+        h.classList.toggle("live", !!h.querySelector("video"));
       });
     });
   }
@@ -482,7 +515,7 @@ h1 {
     let img = h.querySelector("img");
     if (!img) {
       img = document.createElement("img");
-      img.alt = side === mySide ? "foto kamu, pose " + (i + 1) : "foto dia, pose " + (i + 1);
+      img.alt = (side === mySide ? "Your photo, pose " : "Their photo, pose ") + (i + 1);
       h.appendChild(img);
     }
     img.src = data;
@@ -524,7 +557,7 @@ h1 {
     c.width = PHOTO_W;
     c.height = PHOTO_H;
     const ctx = c.getContext("2d");
-    ctx.fillStyle = "rgb(" + DARK.join(",") + ")";
+    ctx.fillStyle = "#151110";
     ctx.fillRect(0, 0, PHOTO_W, PHOTO_H);
     const vw = localVideo.videoWidth;
     const vh = localVideo.videoHeight;
@@ -542,24 +575,32 @@ h1 {
       ctx.restore();
       const img = ctx.getImageData(0, 0, PHOTO_W, PHOTO_H);
       const d = img.data;
-      for (let p = 0; p < d.length; p += 4) {
-        let g = 0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2];
-        g = (g - 128) * 1.12 + 132;
-        if (g < 0) g = 0;
-        if (g > 255) g = 255;
-        const t = g / 255;
-        d[p] = DARK[0] + (LIGHT[0] - DARK[0]) * t;
-        d[p + 1] = DARK[1] + (LIGHT[1] - DARK[1]) * t;
-        d[p + 2] = DARK[2] + (LIGHT[2] - DARK[2]) * t;
+      const cx = PHOTO_W / 2;
+      const cy = PHOTO_H / 2;
+      for (let p = 0, i = 0; p < d.length; p += 4, i++) {
+        const x = i % PHOTO_W;
+        const y = (i - x) / PHOTO_W;
+        let v = (0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2]) / 255;
+        v = v < 0.5 ? 0.5 * Math.pow(2 * v, 1.3) : 1 - 0.5 * Math.pow(2 * (1 - v), 1.3);
+        v = 0.06 + v * 0.88;
+        const dx = (x - cx) / cx;
+        const dy = (y - cy) / cy;
+        v *= 1 - 0.22 * (dx * dx + dy * dy);
+        v += (Math.random() - 0.5) * 0.1;
+        let o = v * 255;
+        d[p] = Math.max(0, Math.min(255, o + 6));
+        d[p + 1] = Math.max(0, Math.min(255, o + 1));
+        d[p + 2] = Math.max(0, Math.min(255, o - 6));
       }
       ctx.putImageData(img, 0, 0);
     }
-    return c.toDataURL("image/jpeg", 0.86);
+    if (mySide === "right") drawStamp(ctx, stampText, PHOTO_W - 26, PHOTO_H - 24, 26);
+    return c.toDataURL("image/jpeg", 0.88);
   }
 
   async function startCamera() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setStatus("Browser ini nggak bisa buka kamera. Pakai Chrome atau Safari terbaru, dan pastikan alamatnya diawali https.", true);
+      setStatus("This browser can't open the camera. Use the latest Chrome or Safari, and make sure the address starts with https.", true);
       return false;
     }
     try {
@@ -573,13 +614,13 @@ h1 {
     } catch (err) {
       const n = err && err.name;
       if (n === "NotAllowedError" || n === "SecurityError") {
-        setStatus("Izin kamera ditolak. Klik ikon gembok atau kamera di address bar, izinkan kamera, lalu tekan tombolnya lagi.", true);
+        setStatus("Camera access was blocked. Tap the lock or camera icon in the address bar, allow the camera, then press the button again.", true);
       } else if (n === "NotFoundError" || n === "OverconstrainedError") {
-        setStatus("Kamera nggak ketemu di perangkat ini.", true);
+        setStatus("No camera found on this device.", true);
       } else if (n === "NotReadableError") {
-        setStatus("Kamera lagi dipakai aplikasi lain (Zoom, Meet, WA). Tutup dulu, lalu coba lagi.", true);
+        setStatus("Another app is using the camera (Zoom, Meet, WhatsApp). Close it and try again.", true);
       } else {
-        setStatus("Kamera gagal dibuka (" + n + "). Coba refresh halamannya.", true);
+        setStatus("The camera couldn't start (" + n + "). Refresh the page and try again.", true);
       }
       return false;
     }
@@ -611,7 +652,7 @@ h1 {
 
   function peerReady() {
     if (typeof window.Peer !== "function") {
-      setStatus("Library koneksi gagal dimuat. Cek internet, lalu refresh.", true);
+      setStatus("The connection library didn't load. Check your internet, then refresh.", true);
       return false;
     }
     return true;
@@ -631,13 +672,13 @@ h1 {
       return;
     }
     if (t === "peer-unavailable") {
-      setStatus("Link ini udah nggak aktif. Minta dia buka halamannya lagi dan kirim link baru.", true);
+      setStatus("This link isn't active anymore. Ask them to open the page again and send you a new link.", true);
     } else if (t === "network" || t === "server-error" || t === "socket-error" || t === "socket-closed") {
-      setStatus("Koneksi ke server putus. Cek internet, lalu refresh halaman.", true);
+      setStatus("Lost the connection to the server. Check your internet, then refresh the page.", true);
     } else if (t === "browser-incompatible") {
-      setStatus("Browser ini nggak dukung foto bareng. Pakai Chrome atau Safari terbaru.", true);
+      setStatus("This browser doesn't support photos together. Use the latest Chrome or Safari.", true);
     } else {
-      setStatus("Ada masalah koneksi (" + t + "). Coba refresh.", true);
+      setStatus("Connection problem (" + t + "). Try refreshing.", true);
     }
   }
 
@@ -685,11 +726,11 @@ h1 {
     if (isGuest) {
       $("startField").hidden = true;
       $("btnShoot").hidden = true;
-      setStatus("Kamu udah masuk. Tunggu dia tekan Mulai foto ya, lagunya bakal jalan sendiri.");
+      setStatus("You're in. Wait for them to press Take photos, the song starts on its own.");
     } else {
       $("startField").hidden = false;
       $("btnShoot").hidden = false;
-      setStatus("Dia udah masuk. Tekan Mulai foto kalau kalian udah siap.");
+      setStatus("They're here. Press Take photos when you're both ready.");
     }
   }
 
@@ -703,10 +744,10 @@ h1 {
     if (isGuest) {
       showPanel("pJoin");
       $("btnJoin").hidden = true;
-      setStatus("Koneksi sama dia putus. Buka lagi link-nya buat gabung ulang.", true);
+      setStatus("The connection dropped. Open the link again to rejoin.", true);
     } else if (!finished) {
       showPanel("pInvite");
-      setStatus("Dia keluar. Link-nya masih bisa dipakai buat masuk lagi.");
+      setStatus("They left. The same link still works if they want to come back.");
     }
   }
 
@@ -737,9 +778,9 @@ h1 {
     peer.on("open", () => {
       inviteLink = location.origin + location.pathname + "?room=" + id.slice(ROOM_PREFIX.length);
       $("inviteLink").value = inviteLink;
-      $("btnWa").href = "https://wa.me/?text=" + encodeURIComponent("Foto bareng yuk ♥ buka ini: " + inviteLink);
+      $("btnWa").href = "https://wa.me/?text=" + encodeURIComponent("Take photos with me? Open this: " + inviteLink);
       showPanel("pInvite");
-      setStatus("Nunggu dia masuk. Halaman ini jangan ditutup ya.");
+      setStatus("Waiting for them to join. Keep this page open.");
     });
     peer.on("connection", (c) => {
       if (conn && conn.open) {
@@ -785,7 +826,7 @@ h1 {
     try { song.currentTime = start; } catch (e) {}
     const p = song.play();
     if (p && p.catch) {
-      p.catch(() => setStatus("Ketuk tombol putar di bawah buat nyalain lagunya.", true));
+      p.catch(() => setStatus("Tap Play below to turn the song on.", true));
     }
   }
 
@@ -803,7 +844,7 @@ h1 {
       placeVideos(i);
       setActive(i);
       showPrompt(i, PROMPTS[i]);
-      setStatus("Pose " + (i + 1) + ": " + PROMPTS[i]);
+      setStatus("Pose " + (i + 1) + " of " + POSES + ": " + PROMPTS[i]);
       await sleep(i === 0 ? 2200 : 1700);
       for (const n of [3, 2, 1]) {
         showCount(i, n);
@@ -819,7 +860,7 @@ h1 {
 
     detachVideos();
     setActive(-1);
-    setStatus("Nunggu foto dari dia...");
+    setStatus("Waiting for their photos...");
     const t0 = Date.now();
     while (Date.now() - t0 < 12000) {
       let complete = true;
@@ -833,8 +874,8 @@ h1 {
     finished = true;
     current = 0;
     showPanel("pDone");
-    if (missing > 0) setStatus(missing + " foto dari dia belum masuk. Koneksinya mungkin lagi lemot, coba Foto lagi.", true);
-    else setStatus("Jadi. Tulis sesuatu di strip, terus simpan.");
+    if (missing > 0) setStatus(missing + (missing === 1 ? " photo" : " photos") + " from them didn't arrive. The connection may be slow, try Retake.", true);
+    else setStatus("Done. Write something on the strip, then save it.");
   }
 
   function resetSession(notify) {
@@ -850,7 +891,7 @@ h1 {
     else if (isGuest) partnerLeft();
     else {
       showPanel("pInvite");
-      setStatus("Nunggu dia masuk lagi.");
+      setStatus("Waiting for them to join again.");
     }
   }
 
@@ -864,11 +905,11 @@ h1 {
   }
 
   async function buildStrip() {
-    try { await document.fonts.load('600 52px "Caveat"'); } catch (e) {}
+    try { await document.fonts.load('64px "Reenie Beanie"'); } catch (e) {}
     const pad = 56;
     const gap = 30;
     const foot = 120;
-    const margin = 40;
+    const margin = 44;
     const SW = pad * 2 + PHOTO_W * 2;
     const SH = pad + POSES * PHOTO_H + (POSES - 1) * gap + foot;
     const W = SW + margin * 2;
@@ -877,70 +918,75 @@ h1 {
     c.width = W;
     c.height = H;
     const ctx = c.getContext("2d");
-    ctx.fillStyle = "#f1e3dd";
+    ctx.fillStyle = "#e9e1d6";
     ctx.fillRect(0, 0, W, H);
 
     const rnd = seeded(7);
     const j = () => 2 + rnd() * 9;
+    const x0 = margin;
+    const y0 = margin;
     ctx.save();
-    ctx.shadowColor = "rgba(74, 20, 36, .22)";
+    ctx.shadowColor = "rgba(40, 28, 20, .25)";
     ctx.shadowBlur = 30;
     ctx.shadowOffsetY = 12;
     ctx.beginPath();
-    const x0 = margin;
-    const y0 = margin;
     ctx.moveTo(x0, y0 + j());
     for (let x = 0; x <= SW; x += 14) ctx.lineTo(x0 + x, y0 + j());
     for (let y = 0; y <= SH; y += 14) ctx.lineTo(x0 + SW - j(), y0 + y);
     for (let x = SW; x >= 0; x -= 14) ctx.lineTo(x0 + x, y0 + SH - j());
     for (let y = SH; y >= 0; y -= 14) ctx.lineTo(x0 + j(), y0 + y);
     ctx.closePath();
-    ctx.fillStyle = "#fbf6ef";
+    ctx.fillStyle = "#f6f2ec";
     ctx.fill();
     ctx.restore();
 
     for (let i = 0; i < POSES; i++) {
       const x = x0 + pad;
       const y = y0 + pad + i * (PHOTO_H + gap);
-      ctx.fillStyle = "rgb(" + DARK.join(",") + ")";
+      ctx.fillStyle = "#151110";
       ctx.fillRect(x, y, PHOTO_W * 2, PHOTO_H);
       const l = photos.left[i] ? await loadImage(photos.left[i]) : null;
       const r = photos.right[i] ? await loadImage(photos.right[i]) : null;
       if (l) ctx.drawImage(l, x, y, PHOTO_W, PHOTO_H);
       if (r) ctx.drawImage(r, x + PHOTO_W, y, PHOTO_W, PHOTO_H);
+      ctx.fillStyle = "#3a3331";
+      ctx.fillRect(x + PHOTO_W - 1, y, 2, PHOTO_H);
     }
 
-    const threadEnd = y0 + pad + POSES * PHOTO_H + (POSES - 1) * gap + 6;
-    ctx.fillStyle = "#c8243c";
-    ctx.fillRect(x0 + SW / 2 - 1.5, y0 + 4, 3, threadEnd - y0 - 4);
-    ctx.fillStyle = "#b31d33";
-    ctx.beginPath();
-    ctx.arc(x0 + SW / 2, threadEnd, 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#6a1d33";
-    ctx.font = '600 52px "Caveat", cursive';
+    ctx.save();
+    ctx.translate(x0 + SW / 2, y0 + SH - foot / 2 + 6);
+    ctx.rotate(-0.026);
+    ctx.fillStyle = "#1f2a44";
+    ctx.font = '64px "Reenie Beanie", cursive';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText($("caption").textContent || "", x0 + SW / 2, y0 + SH - foot / 2 + 4);
+    ctx.fillText($("caption").textContent || "", 0, 0);
+    ctx.restore();
     return new Promise((resolve) => c.toBlob(resolve, "image/png"));
   }
 
+  function fmt(sec) {
+    if (!isFinite(sec)) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
   function updatePlayer() {
-    const playing = !song.paused;
-    $("vinyl").classList.toggle("spin", playing);
-    $("icPlay").toggleAttribute("hidden", playing);
-    $("icPause").toggleAttribute("hidden", !playing);
-    $("btnPlay").setAttribute("aria-label", playing ? "Jeda lagu" : "Putar lagu");
+    $("btnPlay").textContent = song.paused ? "Play" : "Pause";
+  }
+
+  function updateTime() {
+    $("time").textContent = song.duration ? fmt(song.currentTime) + " / " + fmt(song.duration) : fmt(song.currentTime);
+    if (song.duration) $("barFill").style.width = (song.currentTime / song.duration * 100) + "%";
   }
 
   song.addEventListener("play", updatePlayer);
   song.addEventListener("pause", updatePlayer);
   song.addEventListener("ended", updatePlayer);
-  song.addEventListener("timeupdate", () => {
-    if (song.duration) $("barFill").style.width = (song.currentTime / song.duration * 100) + "%";
-  });
-  song.addEventListener("error", () => setStatus("File lagunya gagal dimuat. Coba refresh halaman.", true));
+  song.addEventListener("timeupdate", updateTime);
+  song.addEventListener("loadedmetadata", updateTime);
+  song.addEventListener("error", () => setStatus("The song file didn't load. Refresh the page and try again.", true));
 
   $("btnPlay").addEventListener("click", () => {
     if (song.paused) song.play().catch(() => {});
@@ -951,12 +997,12 @@ h1 {
     if (!peerReady()) return;
     primeSong();
     $("btnStart").disabled = true;
-    setStatus("Buka kamera...");
+    setStatus("Opening camera...");
     const ok = await startCamera();
     $("btnStart").disabled = false;
     if (!ok) return;
     placeVideos(0);
-    setStatus("Bikin link...");
+    setStatus("Creating your link...");
     createRoom();
   });
 
@@ -964,20 +1010,20 @@ h1 {
     if (!peerReady()) return;
     primeSong();
     $("btnJoin").disabled = true;
-    setStatus("Buka kamera...");
+    setStatus("Opening camera...");
     const ok = await startCamera();
     $("btnJoin").disabled = false;
     if (!ok) return;
     placeVideos(0);
-    setStatus("Nyambung ke dia...");
+    setStatus("Connecting to them...");
     $("btnJoin").hidden = true;
     joinRoom();
   });
 
   $("btnCopy").addEventListener("click", () => {
     const done = () => {
-      $("btnCopy").textContent = "Tersalin";
-      setTimeout(() => { $("btnCopy").textContent = "Salin link"; }, 1800);
+      $("btnCopy").textContent = "Copied";
+      setTimeout(() => { $("btnCopy").textContent = "Copy link"; }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(inviteLink).then(done).catch(() => {
@@ -996,7 +1042,7 @@ h1 {
     if (!partnerHere) return;
     let start = parseInt($("songStart").value, 10);
     if (isNaN(start) || start < 0) start = 0;
-    if (start > 190) start = 190;
+    if (start > 240) start = 240;
     send({ type: "start", songStart: start });
     runSequence(start);
   });
@@ -1016,15 +1062,14 @@ h1 {
     if (!blob) return;
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    const d = new Date();
-    const stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const stamp = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
     a.href = url;
-    a.download = "separuh-kita-" + stamp + ".png";
+    a.download = "our-half-" + stamp + ".png";
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
-    setStatus("Strip tersimpan. Cek folder download kamu.");
+    setStatus("Strip saved. Check your downloads.");
   });
 
   $("btnAgain").addEventListener("click", () => resetSession(true));
@@ -1033,12 +1078,15 @@ h1 {
     if (document.visibilityState === "visible") restartCameraIfEnded();
   });
 
+  document.documentElement.style.setProperty("--grain", noiseURL(160, 26));
+  document.documentElement.style.setProperty("--grain-live", noiseURL(128, 90));
   tornEdges($("strip"), 20261204);
+  drawStampMark();
   setupFrames();
   refreshMedia();
   updatePlayer();
   if (isGuest) {
-    $("desc").textContent = "Kamu diajak foto bareng. Tekan Gabung, izinkan kamera, lalu tunggu dia mulai. Lagunya jalan barengan.";
+    $("desc").textContent = "You've been invited to take photos together. Press Join, allow the camera, then wait for them to start. The song plays for both of you.";
     showPanel("pJoin");
   } else {
     showPanel("pIdle");
