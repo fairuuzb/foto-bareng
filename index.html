@@ -680,27 +680,42 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
       setStatus("This browser can't open the camera. Use the latest Chrome or Safari, and make sure the address starts with https.", true);
       return false;
     }
-    try {
-      localStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
-        audio: false
-      });
-      localVideo.srcObject = localStream;
-      await localVideo.play().catch(() => {});
-      return true;
-    } catch (err) {
-      const n = err && err.name;
-      if (n === "NotAllowedError" || n === "SecurityError") {
-        setStatus("Camera access was blocked. Tap the lock or camera icon in the address bar, allow the camera, then press the button again.", true);
-      } else if (n === "NotFoundError" || n === "OverconstrainedError") {
-        setStatus("No camera found on this device.", true);
-      } else if (n === "NotReadableError") {
-        setStatus("Another app is using the camera (Zoom, Meet, WhatsApp). Close it and try again.", true);
-      } else {
-        setStatus("The camera couldn't start (" + n + "). Refresh the page and try again.", true);
-      }
-      return false;
+    if (localStream) {
+      localStream.getTracks().forEach((t) => t.stop());
+      localStream = null;
     }
+    const tries = [
+      { video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+      { video: { facingMode: "user" }, audio: false },
+      { video: true, audio: false },
+      { video: true, audio: false }
+    ];
+    let lastErr = null;
+    for (let k = 0; k < tries.length; k++) {
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia(tries[k]);
+        localVideo.srcObject = localStream;
+        await localVideo.play().catch(() => {});
+        return true;
+      } catch (err) {
+        lastErr = err;
+        const n = err && err.name;
+        if (n === "NotAllowedError" || n === "SecurityError" || n === "NotFoundError") break;
+        if (k < tries.length - 1) {
+          setStatus("Waking up the camera...");
+          await sleep(700 + k * 500);
+        }
+      }
+    }
+    const n = lastErr && lastErr.name;
+    if (n === "NotAllowedError" || n === "SecurityError") {
+      setStatus("Camera access was blocked. Tap the lock or camera icon in the address bar, allow the camera, then press the button again.", true);
+    } else if (n === "NotFoundError") {
+      setStatus("No camera found on this device.", true);
+    } else {
+      setStatus("The camera is busy or didn't respond. Close other apps or tabs using it (Zoom, Meet, WhatsApp, the Camera app), then press the button again.", true);
+    }
+    return false;
   }
 
   async function restartCameraIfEnded() {
