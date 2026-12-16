@@ -188,26 +188,6 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
 .chip:disabled { cursor: default; }
 .chip:disabled:not([aria-pressed="true"]) { opacity: .45; }
 
-.note-input {
-  width: 100%; border: 1.5px solid #1c1614; border-radius: 16px; padding: 10px 14px;
-  font: 400 26px/1.05 "Reenie Beanie", cursive; background: #f6f2ec; color: #1c1614; resize: vertical; min-height: 64px;
-}
-.note-label { display: block; font-size: 15px; color: #3b322e; margin: 14px 0 6px; }
-
-.note-veil {
-  position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
-  padding: 24px; background: rgba(28, 22, 20, .55); animation: fadein .4s ease;
-}
-.note-card {
-  position: relative; width: min(420px, 100%); background: #f6f2ec; padding: 44px 34px 30px;
-  transform: rotate(-1.2deg); box-shadow: 0 24px 40px rgba(0, 0, 0, .3);
-  animation: noteIn .6s cubic-bezier(.2, .8, .2, 1);
-}
-.note-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--grain); mix-blend-mode: multiply; opacity: .6; }
-.note-card .tape { top: -16px; }
-.note-from { font-size: 14px; font-weight: 600; color: #6b5f58; margin-bottom: 12px; }
-.note-text { font: 400 34px/1.08 "Reenie Beanie", cursive; color: #1f2a44; margin-bottom: 24px; white-space: pre-wrap; word-break: break-word; }
-
 .gallery { max-width: 1160px; margin: 0 auto; padding: 0 40px 96px; }
 .gallery h2 {
   font: 800 52px/.9 "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; margin-bottom: 8px;
@@ -226,7 +206,6 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
 .chip.danger { border-color: #b3261e; color: #b3261e; }
 .chip.danger[data-armed="true"] { background: #b3261e; color: #f6f2ec; }
 
-@keyframes noteIn { from { opacity: 0; transform: translateY(30px) rotate(-1.2deg); } to { opacity: 1; transform: translateY(0) rotate(-1.2deg); } }
 @keyframes grain {
   0% { transform: translate(0, 0); }
   25% { transform: translate(-8px, 6px); }
@@ -285,8 +264,6 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
         <button class="btn btn-s" id="btnCopy" type="button">Copy link</button>
       </div>
       <a class="btn btn-s btn-line" id="btnWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-      <label class="note-label" for="noteInput">A little note they'll see first (optional)</label>
-      <textarea class="note-input" id="noteInput" maxlength="160" rows="2"></textarea>
     </div>
 
     <div class="panel" id="pJoin" hidden>
@@ -348,14 +325,6 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
   <div class="shelf" id="shelf"></div>
 </section>
 
-<div class="note-veil" id="noteVeil" hidden>
-  <div class="note-card" role="dialog" aria-modal="true" aria-labelledby="noteText">
-    <div class="tape" aria-hidden="true"></div>
-    <p class="note-from">a note for you, before we start</p>
-    <p class="note-text" id="noteText"></p>
-    <button class="btn btn-s" id="btnNote" type="button">Okay, let's take photos</button>
-  </div>
-</div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script>
@@ -372,11 +341,9 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
   const TEST = window.OH_TEST || {};
   const PEER_OPTS = TEST.peer || {};
   const ROOM_PREFIX = "ourhalf-";
-  const DEFAULT_NOTE = "hi you. i missed you, so let's make a strip together. smile big, ok?";
   const FILMS = ["bw", "warm", "faded"];
 
   const params = new URLSearchParams(location.search);
-  const noteParam = (params.get("note") || "").slice(0, 160);
   const roomCode = (params.get("room") || "").replace(/[^a-z0-9]/gi, "").toLowerCase();
   const isGuest = roomCode.length > 0;
   const mySide = isGuest ? "right" : "left";
@@ -400,7 +367,6 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
   let finished = false;
   let current = 0;
   let inviteLink = "";
-  let roomLink = "";
   let film = "bw";
   let stripId = "";
 
@@ -891,8 +857,9 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
     peer = new Peer(id, PEER_OPTS);
     watchPeer();
     peer.on("open", () => {
-      roomLink = location.origin + location.pathname + "?room=" + id.slice(ROOM_PREFIX.length);
-      updateInvite();
+      inviteLink = location.origin + location.pathname + "?room=" + id.slice(ROOM_PREFIX.length);
+      $("inviteLink").value = inviteLink;
+      $("btnWa").href = "https://wa.me/?text=" + encodeURIComponent("Take photos with me? Open this: " + inviteLink);
       showPanel("pInvite");
       setStatus("Waiting for them to join. Keep this page open.");
     });
@@ -942,14 +909,6 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
     if (p && p.catch) {
       p.catch(() => setStatus("Tap Play below to turn the song on.", true));
     }
-  }
-
-  function updateInvite() {
-    if (!roomLink) return;
-    const note = $("noteInput").value.trim().slice(0, 160);
-    inviteLink = roomLink + (note ? "&note=" + encodeURIComponent(note) : "");
-    $("inviteLink").value = inviteLink;
-    $("btnWa").href = "https://wa.me/?text=" + encodeURIComponent("Take photos with me? Open this: " + inviteLink);
   }
 
   function setFilm(f) {
@@ -1301,12 +1260,6 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
     send({ type: "film", film: film });
   });
 
-  $("noteInput").addEventListener("input", updateInvite);
-
-  $("btnNote").addEventListener("click", () => {
-    $("noteVeil").hidden = true;
-    $("btnJoin").focus();
-  });
 
   $("btnAgain").addEventListener("click", () => resetSession(true));
 
@@ -1327,9 +1280,6 @@ body[data-film="faded"] .half video { filter: saturate(.55) contrast(.84) bright
     $("desc").textContent = "You've been invited to take photos together. Press Join, allow the camera, then wait for them to start. The song plays for both of you.";
     document.querySelectorAll("#films .chip").forEach((c) => { c.disabled = true; });
     showPanel("pJoin");
-    $("noteText").textContent = noteParam || DEFAULT_NOTE;
-    $("noteVeil").hidden = false;
-    $("btnNote").focus();
   } else {
     showPanel("pIdle");
   }
